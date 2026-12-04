@@ -3,8 +3,10 @@ import { PiMouseLeftClickFill, PiMouseMiddleClickFill, PiMouseRightClickFill } f
 import "./App.css"
 import { Canvas } from "./Canvas"
 import { Layer } from "./types/Layer"
+import { ExportSvgButton } from "./ExportSVGButton";
 
 export default function App() {
+  const [settingsIsOpen, setSettingsIsOpen] = useState(false);
   const [fillColor, setFillColor] = useState<string>("#000000");
   const [strokeColor, setStrokeColor] = useState<string>("#FFFFFF");
   const [lineWidth, setLineWidth] = useState<number>(2);
@@ -27,7 +29,12 @@ export default function App() {
       <span><PiMouseRightClickFill /> Erase</span>
     </div>
 
-    <aside id="settings-panel">
+    {!settingsIsOpen && <button title="Open settings" style={{position: "fixed", top: "1rem", right: "1rem"}}
+    onClick={()=>{setSettingsIsOpen(true)}}>
+        Settings
+      </button>}
+
+    <aside id="settings-panel" className={settingsIsOpen?"open":"close"}>
       <details>
         <summary>Paint Settings</summary>
         <form onSubmit={(e) => { e.preventDefault() }} id="paint-settings">
@@ -56,6 +63,19 @@ export default function App() {
           </form>
         </details>
       } */}
+      <details>
+        <summary>Export</summary>
+        <form onSubmit={(e) => { e.preventDefault() }} id="export">
+          <ExportSvgButton
+            layers={layers}
+            filename="artwork.svg"
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50"
+          >
+            Download SVG
+          </ExportSvgButton>
+        </form>
+      </details>
+      <button onClick={()=>{setSettingsIsOpen(false)}} style={{marginTop:"1rem", width: "100%"}}>Collapse</button>
     </aside>
 
   </main>

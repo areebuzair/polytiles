@@ -11,6 +11,10 @@ body {
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
+button, a{
+ cursor: pointer;
+}
+
 canvas {
   width: 100vw;
   height: 100vh;
@@ -27,6 +31,9 @@ canvas {
   padding: 0.5rem 1rem;
   display: flex;
   gap: 1rem;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: antiquewhite;
+  pointer-events: none;
 }
 
 #instruction-bar span {
@@ -46,6 +53,11 @@ canvas {
   overflow-y: auto;
   overflow-x: hidden;
   max-width: 100%;
+  transition: transform 0.2s;
+}
+
+#settings-panel.close{
+  transform: translate(100%);
 }
 
 #settings-panel details {
