@@ -111,6 +111,12 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
             }
 
             ctx.restore()
+
+            ctx.fillStyle = "#222222"
+            ctx.beginPath()
+            ctx.font = "16px monospace";
+            ctx.fillText(`x:${CameraSettings.panX.toFixed(2)} y:${CameraSettings.panY.toFixed(2)}`, -innerWidth/2 + 16, -innerHeight/2 + 16);
+            ctx.fillText(`+${(CameraSettings.zoom * 100).toFixed(2)}%`,  -innerWidth/2 + 16, -innerHeight/2 + 32);
         };
 
         const resizeHandler = () => {
