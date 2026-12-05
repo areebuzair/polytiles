@@ -10,8 +10,8 @@ export default function App() {
   const [fillColor, setFillColor] = useState<string>("#000000");
   const [strokeColor, setStrokeColor] = useState<string>("#FFFFFF");
   const [lineWidth, setLineWidth] = useState<number>(2);
-  const [layers, setLayers] = useState<Layer[]>([new Layer()])
-  const [activeLayerIndex, setActiveLayerIndex] = useState<number | null>(0)
+  const [layers] = useState<Layer[]>([new Layer()])
+  const [activeLayerIndex] = useState<number | null>(0)
 
   const HandleLineWidthChange = (e: ChangeEvent) => {
     const target = e.target as HTMLInputElement;
@@ -29,12 +29,12 @@ export default function App() {
       <span><PiMouseRightClickFill /> Erase</span>
     </div>
 
-    {!settingsIsOpen && <button title="Open settings" style={{position: "fixed", top: "1rem", right: "1rem"}}
-    onClick={()=>{setSettingsIsOpen(true)}}>
-        Settings
-      </button>}
+    {!settingsIsOpen && <button title="Open settings" style={{ position: "fixed", top: "1rem", right: "1rem" }}
+      onClick={() => { setSettingsIsOpen(true) }}>
+      Settings
+    </button>}
 
-    <aside id="settings-panel" className={settingsIsOpen?"open":"close"}>
+    <aside id="settings-panel" className={settingsIsOpen ? "open" : "close"}>
       <details>
         <summary>Paint Settings</summary>
         <form onSubmit={(e) => { e.preventDefault() }} id="paint-settings">
@@ -75,7 +75,7 @@ export default function App() {
           </ExportSvgButton>
         </form>
       </details>
-      <button onClick={()=>{setSettingsIsOpen(false)}} style={{marginTop:"1rem", width: "100%"}}>Collapse</button>
+      <button onClick={() => { setSettingsIsOpen(false) }} style={{ marginTop: "1rem", width: "100%" }}>Collapse</button>
     </aside>
 
   </main>
