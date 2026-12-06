@@ -1,3 +1,5 @@
+import type { transformations } from "../utils/Geometry";
+
 export interface Point {
     x: number;
     y: number;
@@ -33,11 +35,13 @@ export class Layer {
     static count: number = 0;
     constructor(
         shape = "square",
-        scaleX = 1,
-        scaleY = 1,
-        rotation = 0, // degrees
-        translateX = 0,
-        translateY = 0
+        {
+            scaleX = 1,
+            scaleY = 1,
+            rotation = 0, // degrees
+            translateX = 0,
+            translateY = 0
+        }: transformations
     ) {
         this.id = crypto.randomUUID();
         this.name = `Layer ${Layer.count}`;

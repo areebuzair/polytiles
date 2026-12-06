@@ -87,8 +87,8 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
             ctx.strokeStyle = "#222222"
             ctx.moveTo(0, -height / 2)
             ctx.lineTo(0, height / 2)
-            ctx.moveTo(-width/2, 0)
-            ctx.lineTo(width/2, 0)
+            ctx.moveTo(-width / 2, 0)
+            ctx.lineTo(width / 2, 0)
             ctx.stroke()
 
             ctx.save()
@@ -123,8 +123,8 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
             ctx.fillStyle = "#222222"
             ctx.beginPath()
             ctx.font = "16px monospace";
-            ctx.fillText(`x:${CameraSettings.panX.toFixed(2)} y:${CameraSettings.panY.toFixed(2)}`, -innerWidth/2 + 16, -innerHeight/2 + 16);
-            ctx.fillText(`+${(CameraSettings.zoom * 100).toFixed(2)}%`,  -innerWidth/2 + 16, -innerHeight/2 + 32);
+            ctx.fillText(`x:${CameraSettings.panX.toFixed(2)} y:${CameraSettings.panY.toFixed(2)}`, -innerWidth / 2 + 16, -innerHeight / 2 + 16);
+            ctx.fillText(`+${(CameraSettings.zoom * 100).toFixed(2)}%`, -innerWidth / 2 + 16, -innerHeight / 2 + 32);
         };
 
         const resizeHandler = () => {
@@ -164,7 +164,7 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
                     return isPointInConvexPolygon(createPoint(x, y), polygon);
                 });
                 if (indexOfPointUnderCursor == -1) {
-                    let t_coords = transform({x, y}, 1, 1, 35)
+                    let t_coords = transform({ x, y }, { ...targetLayer })
                     const snapX =
                         GlobalSettings.tileSize *
                         Math.round((t_coords.x - GlobalSettings.tileSize / 2) / GlobalSettings.tileSize);
@@ -173,10 +173,10 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
                         Math.round((t_coords.y - GlobalSettings.tileSize / 2) / GlobalSettings.tileSize);
 
                     const points: Point[] = [
-                        transform(createPoint(snapX, snapY), 1, 1, -35),
-                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY), 1, 1, -35),
-                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY + GlobalSettings.tileSize), 1, 1, -35),
-                        transform(createPoint(snapX, snapY + GlobalSettings.tileSize), 1, 1, -35),
+                        transform(createPoint(snapX, snapY), { ...targetLayer, rotation: -targetLayer.rotation }),
+                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY), { ...targetLayer, rotation: -targetLayer.rotation }),
+                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY + GlobalSettings.tileSize), { ...targetLayer, rotation: -targetLayer.rotation }),
+                        transform(createPoint(snapX, snapY + GlobalSettings.tileSize), { ...targetLayer, rotation: -targetLayer.rotation }),
                     ];
                     targetLayer.addPolygon(createPolygon(points));
                 }

@@ -27,22 +27,27 @@ export function isPointInConvexPolygon(point: Point, polygon: Polygon) {
   return true;
 }
 
-interface Point {
-  x: number;
-  y: number;
+const deg_to_rad = (deg: number) => {
+  return deg * Math.PI / 180
 }
 
-const deg_to_rad=(deg: number)=>{
-  return deg * Math.PI / 180
+export interface transformations {
+  scaleX?: number,
+  scaleY?: number,
+  rotation?: number,
+  translateX?: number,
+  translateY?: number
 }
 
 export const transform = (
   p: Point,
-  scaleX = 1,
-  scaleY = 1,
-  rotation = 0, // degrees
-  translateX = 0,
-  translateY = 0
+  {
+    scaleX = 1,
+    scaleY = 1,
+    rotation = 0, // degrees
+    translateX = 0,
+    translateY = 0
+  }: transformations
 ): Point => {
   const scaledX = p.x * scaleX;
   const scaledY = p.y * scaleY;
