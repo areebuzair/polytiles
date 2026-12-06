@@ -1,6 +1,6 @@
 import { useRef, useEffect } from "react";
 import { Layer, type Point, type Polygon, type PolygonProperties } from "./types/Layer";
-import { isPointInConvexPolygon, transform } from "./utils/Geometry";
+import { isPointInConvexPolygon, transform, type transformations } from "./utils/Geometry";
 
 interface CanvasProps {
     layers: Layer[];
@@ -171,12 +171,18 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
                     const snapY =
                         GlobalSettings.tileSize *
                         Math.round((t_coords.y - GlobalSettings.tileSize / 2) / GlobalSettings.tileSize);
-
+                    const inverseTransforms: transformations = { 
+                        rotation: -targetLayer.rotation,  
+                        scaleX: 1 / targetLayer.scaleX,
+                        scaleY: 1 / targetLayer.scaleY,
+                        translateX: -targetLayer.translateX,
+                        translateY: -targetLayer.translateY
+                    }
                     const points: Point[] = [
-                        transform(createPoint(snapX, snapY), { ...targetLayer, rotation: -targetLayer.rotation }),
-                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY), { ...targetLayer, rotation: -targetLayer.rotation }),
-                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY + GlobalSettings.tileSize), { ...targetLayer, rotation: -targetLayer.rotation }),
-                        transform(createPoint(snapX, snapY + GlobalSettings.tileSize), { ...targetLayer, rotation: -targetLayer.rotation }),
+                        transform(createPoint(snapX, snapY), inverseTransforms),
+                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY), inverseTransforms),
+                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY + GlobalSettings.tileSize), inverseTransforms),
+                        transform(createPoint(snapX, snapY + GlobalSettings.tileSize), inverseTransforms),
                     ];
                     targetLayer.addPolygon(createPolygon(points));
                 }
