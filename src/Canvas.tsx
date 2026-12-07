@@ -1,6 +1,6 @@
 import { useRef, useEffect } from "react";
 import { Layer, type Point, type Polygon, type PolygonProperties } from "./types/Layer";
-import { isPointInConvexPolygon, transform, type transformations } from "./utils/Geometry";
+import { invert_transforms, isPointInConvexPolygon, transform } from "./utils/Geometry";
 
 interface CanvasProps {
     layers: Layer[];
@@ -164,25 +164,19 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
                     return isPointInConvexPolygon(createPoint(x, y), polygon);
                 });
                 if (indexOfPointUnderCursor == -1) {
-                    let t_coords = transform({ x, y }, { ...targetLayer })
+                    let t_coords = invert_transforms({ x, y }, { ...targetLayer })
                     const snapX =
                         GlobalSettings.tileSize *
                         Math.round((t_coords.x - GlobalSettings.tileSize / 2) / GlobalSettings.tileSize);
                     const snapY =
                         GlobalSettings.tileSize *
                         Math.round((t_coords.y - GlobalSettings.tileSize / 2) / GlobalSettings.tileSize);
-                    const inverseTransforms: transformations = { 
-                        rotation: -targetLayer.rotation,  
-                        scaleX: 1 / targetLayer.scaleX,
-                        scaleY: 1 / targetLayer.scaleY,
-                        translateX: -targetLayer.translateX,
-                        translateY: -targetLayer.translateY
-                    }
+                    
                     const points: Point[] = [
-                        transform(createPoint(snapX, snapY), inverseTransforms),
-                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY), inverseTransforms),
-                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY + GlobalSettings.tileSize), inverseTransforms),
-                        transform(createPoint(snapX, snapY + GlobalSettings.tileSize), inverseTransforms),
+                        transform(createPoint(snapX, snapY), {...targetLayer}),
+                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY), {...targetLayer}),
+                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY + GlobalSettings.tileSize), {...targetLayer}),
+                        transform(createPoint(snapX, snapY + GlobalSettings.tileSize), {...targetLayer}),
                     ];
                     targetLayer.addPolygon(createPolygon(points));
                 }

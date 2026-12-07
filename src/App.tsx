@@ -10,7 +10,7 @@ export default function App() {
   const [fillColor, setFillColor] = useState<string>("#000000");
   const [strokeColor, setStrokeColor] = useState<string>("#FFFFFF");
   const [lineWidth, setLineWidth] = useState<number>(2);
-  const [layers] = useState<Layer[]>([new Layer("square", {})])
+  const [layers] = useState<Layer[]>([new Layer("square", {rotation: 10, scaleX: 0.5, translateX: 20})])
   const [activeLayerIndex] = useState<number | null>(0)
 
   const HandleLineWidthChange = (e: ChangeEvent) => {

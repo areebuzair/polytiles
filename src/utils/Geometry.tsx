@@ -63,3 +63,31 @@ export const transform = (
     y: rotatedY + translateY,
   };
 };
+
+export const invert_transforms = (
+  p: Point,
+  {
+    scaleX = 1,
+    scaleY = 1,
+    rotation = 0, // degrees
+    translateX = 0,
+    translateY = 0
+  }: transformations
+): Point => {
+  // 1. Undo translation
+  const dx = p.x - translateX;
+  const dy = p.y - translateY;
+
+  // 2. Undo rotation (rotate by -rotation: cos(-θ) = cos(θ), sin(-θ) = -sin(θ))
+  const cos = Math.cos(deg_to_rad(rotation));
+  const sin = Math.sin(deg_to_rad(rotation));
+
+  const unrotatedX = dx * cos + dy * sin;
+  const unrotatedY = -dx * sin + dy * cos;
+
+  // 3. Undo scale
+  return {
+    x: unrotatedX / scaleX,
+    y: unrotatedY / scaleY,
+  };
+};
