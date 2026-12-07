@@ -15,6 +15,10 @@ button, a{
  cursor: pointer;
 }
 
+button:active{
+  scale: 0.8;
+}
+
 canvas {
   width: 100vw;
   height: 100vh;
@@ -84,4 +88,32 @@ canvas {
 #settings-panel form>label>input {
   max-width: 100%;
   width: 100%;
+}
+
+#custom-pallete {
+  margin-top: 1rem;
+  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  place-items: center;
+}
+
+#custom-pallete .icon-button{
+  background-color: transparent;
+  border: none;
+  display: flex;
+}
+
+#custom-pallete+div{
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  color: rgba(0, 0, 0, 0.725);
+}
+#custom-pallete+div span{
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
 }

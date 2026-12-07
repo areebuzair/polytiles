@@ -1,17 +1,20 @@
 import { useState, type ChangeEvent } from "react"
 import { PiMouseLeftClickFill, PiMouseMiddleClickFill, PiMouseRightClickFill } from "react-icons/pi";
+import { TiCancel } from "react-icons/ti";
+import { IoMdAddCircleOutline } from "react-icons/io";
 import "./App.css"
 import { Canvas } from "./Canvas"
 import { Layer } from "./types/Layer"
 import { ExportSvgButton } from "./ExportSVGButton";
 
 export default function App() {
-  const [settingsIsOpen, setSettingsIsOpen] = useState(false);
+  const [settingsIsOpen, setSettingsIsOpen] = useState(true);
   const [fillColor, setFillColor] = useState<string>("#000000");
   const [strokeColor, setStrokeColor] = useState<string>("#FFFFFF");
   const [lineWidth, setLineWidth] = useState<number>(2);
   const [layers] = useState<Layer[]>([new Layer("square", {rotation: 10, scaleX: 0.5, translateX: 20})])
   const [activeLayerIndex] = useState<number | null>(0)
+  const [customPallete, setCustomPallete] = useState<string[]>(["#000000"])
 
   const HandleLineWidthChange = (e: ChangeEvent) => {
     const target = e.target as HTMLInputElement;
@@ -35,7 +38,7 @@ export default function App() {
     </button>}
 
     <aside id="settings-panel" className={settingsIsOpen ? "open" : "close"}>
-      <details>
+      <details open>
         <summary>Paint Settings</summary>
         <form onSubmit={(e) => { e.preventDefault() }} id="paint-settings">
           <label>
@@ -51,6 +54,53 @@ export default function App() {
             <input name="stroke-width" type="number" value={lineWidth} onChange={HandleLineWidthChange} />
           </label>
         </form>
+        <div>
+          <div id="custom-pallete">
+            <button className="icon-button" title="Transparent"
+              onClick={() => {
+                setFillColor("transparent")
+              }}
+              onContextMenu={(e) => {
+                e.preventDefault()
+                setStrokeColor("transparent")
+              }}>
+              <TiCancel size={24} />
+            </button>
+            {customPallete.length > 0 && customPallete.map(color => <button
+              title={color}
+              style={{
+                backgroundColor: color,
+                width: "1.25rem",
+                height: "1.25rem",
+                borderRadius: "50%",
+              }}
+              onClick={() => {
+                setFillColor(color)
+              }}
+              onContextMenu={(e) => {
+                e.preventDefault()
+                setStrokeColor(color)
+              }}
+            >
+            </button>)}
+            <button className="icon-button" title="Add new color"
+              onClick={() => {
+                if (customPallete.includes(fillColor) || fillColor == "transparent") return;
+                setCustomPallete(prev => [...prev, fillColor])
+              }}
+              onContextMenu={(e) => {
+                e.preventDefault()
+                if (customPallete.includes(strokeColor) || strokeColor == "transparent") return;
+                setCustomPallete(prev => [...prev, strokeColor])
+              }}>
+              <IoMdAddCircleOutline size={24} />
+            </button>
+          </div>
+          <div>
+            <span><PiMouseLeftClickFill /> Fill</span>
+            <span><PiMouseRightClickFill /> Stroke</span>
+          </div>
+        </div>
       </details>
       {/* {activeLayerIndex != null &&
         <details>
