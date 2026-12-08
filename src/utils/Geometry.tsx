@@ -49,18 +49,21 @@ export const transform = (
     translateY = 0
   }: transformations
 ): Point => {
-  const scaledX = p.x * scaleX;
-  const scaledY = p.y * scaleY;
-
   const cos = Math.cos(deg_to_rad(rotation));
   const sin = Math.sin(deg_to_rad(rotation));
 
-  const rotatedX = scaledX * cos - scaledY * sin;
-  const rotatedY = scaledX * sin + scaledY * cos;
+  // 1. Rotate
+  const rotatedX = p.x * cos - p.y * sin;
+  const rotatedY = p.x * sin + p.y * cos;
 
+  // 2. Scale
+  const scaledX = rotatedX * scaleX;
+  const scaledY = rotatedY * scaleY;
+
+  // 3. Translate
   return {
-    x: rotatedX + translateX,
-    y: rotatedY + translateY,
+    x: scaledX + translateX,
+    y: scaledY + translateY,
   };
 };
 
@@ -78,16 +81,16 @@ export const invert_transforms = (
   const dx = p.x - translateX;
   const dy = p.y - translateY;
 
-  // 2. Undo rotation (rotate by -rotation: cos(-θ) = cos(θ), sin(-θ) = -sin(θ))
+  // 2. Undo scale safely when scaleX or scaleY is 0
+  const unscaledX = scaleX === 0 ? 0 : dx / scaleX;
+  const unscaledY = scaleY === 0 ? 0 : dy / scaleY;
+
+  // 3. Undo rotation by -rotation
   const cos = Math.cos(deg_to_rad(rotation));
   const sin = Math.sin(deg_to_rad(rotation));
 
-  const unrotatedX = dx * cos + dy * sin;
-  const unrotatedY = -dx * sin + dy * cos;
-
-  // 3. Undo scale
   return {
-    x: unrotatedX / scaleX,
-    y: unrotatedY / scaleY,
+    x: unscaledX * cos + unscaledY * sin,
+    y: -unscaledX * sin + unscaledY * cos,
   };
 };
