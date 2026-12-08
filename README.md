@@ -10,10 +10,11 @@ An infinite canvas to draw with tiles.
 - [x] Eraser
 - [x] Fill and Stroke
 - [x] Export as SVG
+- [x] Layerwise rotation and scale
+- [x] Custom color pallete 
 
 ## Todo
-
-- [ ] Custom color pallete 
+- [ ] Prevent transparent fill and (transparent stroke or 0 width stroke)
 - [ ] Proper state management
 - [ ] Reset View
 - [ ] Fit Most
@@ -26,5 +27,4 @@ An infinite canvas to draw with tiles.
 - [ ] Touch support
 - [ ] Reference Image
 - [ ] Other shapes
-- [ ] Layerwise rotation and scale
 

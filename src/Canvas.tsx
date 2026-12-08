@@ -1,6 +1,6 @@
 import { useRef, useEffect } from "react";
 import { Layer, type Point, type Polygon, type PolygonProperties } from "./types/Layer";
-import { isPointInConvexPolygon } from "./utils/Geometry";
+import { invert_transforms, isPointInConvexPolygon, transform } from "./utils/Geometry";
 
 interface CanvasProps {
     layers: Layer[];
@@ -83,6 +83,14 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
             // Clear around centered origin (0, 0)
             ctx.clearRect(-width / 2, -height / 2, width, height);
 
+            ctx.beginPath()
+            ctx.strokeStyle = "#222222"
+            ctx.moveTo(0, -height / 2)
+            ctx.lineTo(0, height / 2)
+            ctx.moveTo(-width / 2, 0)
+            ctx.lineTo(width / 2, 0)
+            ctx.stroke()
+
             ctx.save()
             ctx.scale(CameraSettings.zoom, CameraSettings.zoom)
             ctx.translate(CameraSettings.panX, CameraSettings.panY)
@@ -115,8 +123,8 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
             ctx.fillStyle = "#222222"
             ctx.beginPath()
             ctx.font = "16px monospace";
-            ctx.fillText(`x:${CameraSettings.panX.toFixed(2)} y:${CameraSettings.panY.toFixed(2)}`, -innerWidth/2 + 16, -innerHeight/2 + 16);
-            ctx.fillText(`+${(CameraSettings.zoom * 100).toFixed(2)}%`,  -innerWidth/2 + 16, -innerHeight/2 + 32);
+            ctx.fillText(`x:${CameraSettings.panX.toFixed(2)} y:${CameraSettings.panY.toFixed(2)}`, -innerWidth / 2 + 16, -innerHeight / 2 + 16);
+            ctx.fillText(`+${(CameraSettings.zoom * 100).toFixed(2)}%`, -innerWidth / 2 + 16, -innerHeight / 2 + 32);
         };
 
         const resizeHandler = () => {
@@ -156,19 +164,19 @@ export function Canvas({ layers, CurrentSettings, activeLayerIndex }: CanvasProp
                     return isPointInConvexPolygon(createPoint(x, y), polygon);
                 });
                 if (indexOfPointUnderCursor == -1) {
-
+                    let t_coords = invert_transforms({ x, y }, { ...targetLayer })
                     const snapX =
                         GlobalSettings.tileSize *
-                        Math.round((x - GlobalSettings.tileSize / 2) / GlobalSettings.tileSize);
+                        Math.round((t_coords.x - GlobalSettings.tileSize / 2) / GlobalSettings.tileSize);
                     const snapY =
                         GlobalSettings.tileSize *
-                        Math.round((y - GlobalSettings.tileSize / 2) / GlobalSettings.tileSize);
-
+                        Math.round((t_coords.y - GlobalSettings.tileSize / 2) / GlobalSettings.tileSize);
+                    
                     const points: Point[] = [
-                        createPoint(snapX, snapY),
-                        createPoint(snapX + GlobalSettings.tileSize, snapY),
-                        createPoint(snapX + GlobalSettings.tileSize, snapY + GlobalSettings.tileSize),
-                        createPoint(snapX, snapY + GlobalSettings.tileSize),
+                        transform(createPoint(snapX, snapY), {...targetLayer}),
+                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY), {...targetLayer}),
+                        transform(createPoint(snapX + GlobalSettings.tileSize, snapY + GlobalSettings.tileSize), {...targetLayer}),
+                        transform(createPoint(snapX, snapY + GlobalSettings.tileSize), {...targetLayer}),
                     ];
                     targetLayer.addPolygon(createPolygon(points));
                 }
